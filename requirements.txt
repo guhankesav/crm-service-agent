@@ -1,4 +1,4 @@
 pyyaml==6.0.3
-pytest==9.1.1
-fastapi
-uvicorn
+pytest==9.2.0
+fastapi==0.162.5
+uvicorn==0.54.0
