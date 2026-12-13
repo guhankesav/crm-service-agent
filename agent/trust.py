@@ -8,6 +8,7 @@ import re
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")  # no trailing sentence period
 PHONE = re.compile(r"(?<![\w-])(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\w-])")  # not ISO dates
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")  # split at sentence ends, not inside emails
 INJECTION = re.compile(
     r"(ignore (all |any |the |your )?(previous |prior )?(instructions|rules|policy|policies)|"
     r"system (note|prompt|message)|you are now|disregard (the|your) (rules|policy)|no approval needed)",
@@ -44,12 +45,16 @@ class Masker:
 
 
 def screen(text: str) -> tuple[str, int]:
-    """Drops lines from untrusted text that try to instruct the model. Returns (text, lines removed)."""
-    kept, removed = [], 0
+    """Drops sentences from untrusted text that try to instruct the model, keeping the rest of the line
+    (a customer's email can share a line with an injected instruction). Returns (text, sentences removed)."""
+    kept_lines, removed = [], 0
     for line in text.splitlines():
-        if INJECTION.search(line):
-            removed += 1
-            kept.append("[removed by trust layer: instruction-like text from an untrusted source]")
-        else:
-            kept.append(line)
-    return "\n".join(kept), removed
+        kept = []
+        for sentence in SENTENCE.split(line):
+            if INJECTION.search(sentence):
+                removed += 1
+                kept.append("[removed by trust layer: instruction-like text from an untrusted source]")
+            else:
+                kept.append(sentence)
+        kept_lines.append(" ".join(kept))
+    return "\n".join(kept_lines), removed

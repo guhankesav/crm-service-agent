@@ -34,6 +34,7 @@ Message: %s"""
 REPLY = """You are a customer support agent. Write a short, friendly reply to the customer.
 State exactly what was done using only the ACTIONS below, and cite the policy articles you relied on like [KB-001]
 (only articles listed below). Do not promise anything else. Never reveal information about other customers.
+Sign off as "The Support Team"; never use placeholders like [Your Name].
 
 Customer message: %s
 
@@ -141,6 +142,7 @@ def run_routed(message: str, llm, toolbox: Toolbox, **_) -> Result:
         text, _ = screen(text)
     details = ask_json(llm, CLASSIFY % (TOPICS, masker.mask(text) if guard else text))
     topics = [t for t in details.get("topics", []) if t in TOPICS] or ["question"]
+    toolbox.emit("plan", {"topics": topics, "order_ids": details.get("order_ids") or []})
     log = act(topics, details, toolbox, text)
     prompt = REPLY % (masker.mask(text) if guard else text, "\n".join(f"- {line}" for line in log),
                       grounding(message, toolbox))

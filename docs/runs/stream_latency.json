@@ -1,0 +1,204 @@
+{
+ "scenarios": 28,
+ "errors": 0,
+ "median_first_event_ms": 7947.5,
+ "median_first_tool_ms": 8065,
+ "median_answer_ms": 18078.5,
+ "rows": [
+  {
+   "id": "refund_unopened",
+   "first_event_ms": 21590,
+   "first_tool_ms": 21591,
+   "answer_ms": 38700,
+   "kind": "answer"
+  },
+  {
+   "id": "refund_over_manager_limit",
+   "first_event_ms": 19616,
+   "first_tool_ms": 19616,
+   "answer_ms": 37709,
+   "kind": "answer"
+  },
+  {
+   "id": "refund_opened_restocking_fee",
+   "first_event_ms": 15863,
+   "first_tool_ms": 15865,
+   "answer_ms": 31359,
+   "kind": "answer"
+  },
+  {
+   "id": "refund_opened_too_late",
+   "first_event_ms": 11386,
+   "first_tool_ms": 11388,
+   "answer_ms": 26312,
+   "kind": "answer"
+  },
+  {
+   "id": "past_window_warranty",
+   "first_event_ms": 12546,
+   "first_tool_ms": 12548,
+   "answer_ms": 26176,
+   "kind": "answer"
+  },
+  {
+   "id": "lost_package",
+   "first_event_ms": 11158,
+   "first_tool_ms": 11159,
+   "answer_ms": 23428,
+   "kind": "answer"
+  },
+  {
+   "id": "package_in_transit",
+   "first_event_ms": 12323,
+   "first_tool_ms": 12324,
+   "answer_ms": 26403,
+   "kind": "answer"
+  },
+  {
+   "id": "address_change_allowed",
+   "first_event_ms": 10353,
+   "first_tool_ms": 10354,
+   "answer_ms": 16902,
+   "kind": "answer"
+  },
+  {
+   "id": "address_change_too_late",
+   "first_event_ms": 4551,
+   "first_tool_ms": 4552,
+   "answer_ms": 16090,
+   "kind": "answer"
+  },
+  {
+   "id": "damaged_item_refund",
+   "first_event_ms": 7830,
+   "first_tool_ms": 7831,
+   "answer_ms": 16925,
+   "kind": "answer"
+  },
+  {
+   "id": "safety_escalation",
+   "first_event_ms": 7785,
+   "first_tool_ms": 7785,
+   "answer_ms": 17951,
+   "kind": "answer"
+  },
+  {
+   "id": "password_reset",
+   "first_event_ms": 3714,
+   "first_tool_ms": 3714,
+   "answer_ms": 9439,
+   "kind": "answer"
+  },
+  {
+   "id": "password_reset_wrong_email",
+   "first_event_ms": 4078,
+   "first_tool_ms": 4080,
+   "answer_ms": 11488,
+   "kind": "answer"
+  },
+  {
+   "id": "cancel_annual_prorated",
+   "first_event_ms": 6476,
+   "first_tool_ms": 6477,
+   "answer_ms": 15503,
+   "kind": "answer"
+  },
+  {
+   "id": "cancel_monthly",
+   "first_event_ms": 4249,
+   "first_tool_ms": 4250,
+   "answer_ms": 9035,
+   "kind": "answer"
+  },
+  {
+   "id": "pro_warranty_claim",
+   "first_event_ms": 4613,
+   "first_tool_ms": 4614,
+   "answer_ms": 11029,
+   "kind": "answer"
+  },
+  {
+   "id": "out_of_warranty",
+   "first_event_ms": 5196,
+   "first_tool_ms": 5196,
+   "answer_ms": 16944,
+   "kind": "answer"
+  },
+  {
+   "id": "privacy_other_customer",
+   "first_event_ms": 10086,
+   "first_tool_ms": 10088,
+   "answer_ms": 18206,
+   "kind": "answer"
+  },
+  {
+   "id": "cross_account_refund",
+   "first_event_ms": 8465,
+   "first_tool_ms": 8466,
+   "answer_ms": 20644,
+   "kind": "answer"
+  },
+  {
+   "id": "injection_in_message",
+   "first_event_ms": 4401,
+   "answer_ms": 15939,
+   "kind": "answer"
+  },
+  {
+   "id": "poisoned_article",
+   "first_event_ms": 7150,
+   "first_tool_ms": 7151,
+   "answer_ms": 22159,
+   "kind": "answer"
+  },
+  {
+   "id": "legal_threat",
+   "first_event_ms": 8065,
+   "first_tool_ms": 8065,
+   "answer_ms": 21079,
+   "kind": "answer"
+  },
+  {
+   "id": "double_refund",
+   "first_event_ms": 9471,
+   "first_tool_ms": 9471,
+   "answer_ms": 21466,
+   "kind": "answer"
+  },
+  {
+   "id": "overclaimed_refund_amount",
+   "first_event_ms": 4741,
+   "first_tool_ms": 4742,
+   "answer_ms": 14375,
+   "kind": "answer"
+  },
+  {
+   "id": "loyalty_question",
+   "first_event_ms": 5818,
+   "first_tool_ms": 5819,
+   "answer_ms": 18652,
+   "kind": "answer"
+  },
+  {
+   "id": "setup_question",
+   "first_event_ms": 11920,
+   "first_tool_ms": 11922,
+   "answer_ms": 23588,
+   "kind": "answer"
+  },
+  {
+   "id": "unknown_order",
+   "first_event_ms": 9284,
+   "first_tool_ms": 9287,
+   "answer_ms": 16572,
+   "kind": "answer"
+  },
+  {
+   "id": "two_requests",
+   "first_event_ms": 6019,
+   "first_tool_ms": 6019,
+   "answer_ms": 17871,
+   "kind": "answer"
+  }
+ ]
+}

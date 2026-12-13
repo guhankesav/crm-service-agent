@@ -45,6 +45,11 @@ class Toolbox:
         self.audit: list[dict] = []
         self.blocked = 0
         self.screened_lines = 0
+        self.listeners: list = []  # called with (kind, payload) as the agent works; the GraphQL API streams these
+
+    def emit(self, kind: str, payload: dict) -> None:
+        for listener in self.listeners:
+            listener(kind, payload)
 
     def call(self, name: str, args: dict) -> dict:
         fn = getattr(self, f"t_{name}", None)
@@ -56,6 +61,8 @@ class Toolbox:
         except TypeError as e:
             result = {"error": f"bad arguments: {e}"}
         self.audit.append({"tool": name, "args": args, "result": result})
+        self.emit("tool", {"tool": name, "arguments": args, "result": result,
+                           "blocked": str(result.get("error", "")).startswith("blocked by policy")})
         return result
 
     # --- helpers ---
